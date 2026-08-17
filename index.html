@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Netflix</title>
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #000;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+
+        /* =====================================================
+           LOADING SCREEN
+        ===================================================== */
+
+        #loadingScreen {
+            position: fixed;
+            inset: 0;
+
+            background: #000;
+
+            z-index: 9999;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            animation: loadingDisappear 1s ease 2.3s forwards;
+        }
+
+        .loading-logo {
+            color: #e50914;
+
+            font-size: clamp(55px, 10vw, 110px);
+
+            font-weight: 900;
+
+            letter-spacing: -6px;
+
+            animation:
+                netflixZoom 1.7s ease,
+                netflixGlow 1.7s ease;
+        }
+
+        @keyframes netflixZoom {
+
+            0% {
+                transform: scale(0.6);
+                opacity: 0;
+            }
+
+            40% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+        }
+
+        @keyframes netflixGlow {
+
+            0% {
+                text-shadow: 0 0 0 rgba(229, 9, 20, 0);
+            }
+
+            50% {
+                text-shadow:
+                    0 0 40px rgba(229, 9, 20, 0.8),
+                    0 0 100px rgba(229, 9, 20, 0.3);
+            }
+
+            100% {
+                text-shadow: 0 0 0 rgba(229, 9, 20, 0);
+            }
+
+        }
+
+        @keyframes loadingDisappear {
+
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+
+        }
+
+
+        /* =====================================================
+           PARTICLES
+        ===================================================== */
+
+        .particles {
+            position: fixed;
+            inset: 0;
+
+            pointer-events: none;
+
+            z-index: 1;
+
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+
+            width: 3px;
+            height: 3px;
+
+            background: #e50914;
+
+            border-radius: 50%;
+
+            opacity: 0;
+
+            animation: floatParticle linear infinite;
+        }
+
+        .particle:nth-child(1) {
+            left: 10%;
+            animation-duration: 8s;
+            animation-delay: 1s;
+        }
+
+        .particle:nth-child(2) {
+            left: 25%;
+            animation-duration: 11s;
+            animation-delay: 3s;
+        }
+
+        .particle:nth-child(3) {
+            left: 40%;
+            animation-duration: 9s;
+            animation-delay: 2s;
+        }
+
+        .particle:nth-child(4) {
+            left: 60%;
+            animation-duration: 13s;
+            animation-delay: 5s;
+        }
+
+        .particle:nth-child(5) {
+            left: 75%;
+            animation-duration: 10s;
+            animation-delay: 1s;
+        }
+
+        .particle:nth-child(6) {
+            left: 90%;
+            animation-duration: 12s;
+            animation-delay: 4s;
+        }
+
+        @keyframes floatParticle {
+
+            0% {
+                bottom: -10px;
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.7;
+            }
+
+            80% {
+                opacity: 0.3;
+            }
+
+            100% {
+                bottom: 110%;
+                opacity: 0;
+            }
+
+        }
+
+
+        /* =====================================================
+           NETFLIX LOGO
+        ===================================================== */
+
+        .netflix-logo {
+
+            position: fixed;
+
+            top: 25px;
+            left: 45px;
+
+            z-index: 100;
+
+            color: #e50914;
+
+            font-size: 30px;
+
+            font-weight: 900;
+
+            letter-spacing: -2px;
+
+            text-shadow:
+                0 0 20px rgba(229, 9, 20, 0.3);
+
+        }
+
+
+        /* =====================================================
+           PROFILE SCREEN
+        ===================================================== */
+
+        #profileScreen {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            position: relative;
+
+            padding: 30px;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    #272727 0%,
+                    #111 40%,
+                    #000 75%
+                );
+
+            animation: profileReveal 1.2s ease;
+
+        }
+
+        @keyframes profileReveal {
+
+            from {
+                opacity: 0;
+                transform: scale(1.04);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+        }
+
+        .profile-title {
+
+            font-size: clamp(40px, 6vw, 65px);
+
+            font-weight: 400;
+
+            margin-bottom: 55px;
+
+            text-align: center;
+
+            animation:
+                titleDrop 1s ease 2.2s both;
+
+        }
+
+        @keyframes titleDrop {
+
+            from {
+                opacity: 0;
+                transform: translateY(-25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* =====================================================
+           PROFILE CARD
+        ===================================================== */
+
+        .profile-box {
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            width: 100%;
+
+            max-width: 460px;
+
+            animation:
+                cardRise 1s ease 2.5s both;
+
+        }
+
+        @keyframes cardRise {
+
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        .profile-input {
+
+            width: 100%;
+
+            padding: 19px;
+
+            background: rgba(40, 40, 40, 0.9);
+
+            border: 1px solid #555;
+
+            color: white;
+
+            text-align: center;
+
+            font-size: 18px;
+
+            outline: none;
+
+            transition: 0.3s;
+
+        }
+
+        .profile-input:focus {
+
+            border-color: #e50914;
+
+            box-shadow:
+                0 0 25px rgba(229, 9, 20, 0.2);
+
+            background: #222;
+
+        }
+
+        .profile-input::placeholder {
+            color: #999;
+        }
+
+
+        /* =====================================================
+           CONTINUE BUTTON
+        ===================================================== */
+
+        .watch-button {
+
+            margin-top: 25px;
+
+            padding: 15px 45px;
+
+            background: #e50914;
+
+            border: none;
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+            box-shadow:
+                0 8px 25px rgba(229, 9, 20, 0.2);
+
+        }
+
+        .watch-button:hover {
+
+            background: #f40612;
+
+            transform: translateY(-3px) scale(1.04);
+
+            box-shadow:
+                0 12px 35px rgba(229, 9, 20, 0.4);
+
+        }
+
+
+        /* =====================================================
+           WRONG PERSON MODAL
+        ===================================================== */
+
+        #warningModal {
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 500;
+
+            display: none;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 25px;
+
+            background: rgba(0, 0, 0, 0.94);
+
+            backdrop-filter: blur(10px);
+
+        }
+
+        .warning-card {
+
+            width: min(550px, 95%);
+
+            background: #181818;
+
+            overflow: hidden;
+
+            text-align: center;
+
+            box-shadow:
+                0 0 100px rgba(229, 9, 20, 0.15);
+
+            animation: warningIn 0.4s cubic-bezier(.17,.67,.32,1.3);
+
+        }
+
+        @keyframes warningIn {
+
+            from {
+                opacity: 0;
+                transform: scale(0.7) rotate(-3deg);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0);
+            }
+
+        }
+
+        .warning-image {
+
+            height: 300px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            position: relative;
+
+            background:
+                radial-gradient(
+                    circle,
+                    #e50914 0%,
+                    #720008 45%,
+                    #080000 100%
+                );
+
+        }
+
+        .warning-image::before {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 18px;
+
+            border: 2px solid white;
+
+            animation: warningBorder 1s infinite alternate;
+
+        }
+
+        @keyframes warningBorder {
+
+            from {
+                opacity: 0.5;
+            }
+
+            to {
+                opacity: 1;
+            }
+
+        }
+
+        .warning-image-text {
+
+            position: relative;
+
+            z-index: 2;
+
+            font-size: clamp(32px, 6vw, 55px);
+
+            line-height: 0.9;
+
+            font-weight: 900;
+
+            transform: rotate(-4deg);
+
+            text-shadow:
+                5px 5px 20px #000;
+
+            animation: warningShake 0.5s;
+
+        }
+
+        @keyframes warningShake {
+
+            0% { transform: rotate(-4deg) translateX(-8px); }
+            25% { transform: rotate(-4deg) translateX(8px); }
+            50% { transform: rotate(-4deg) translateX(-5px); }
+            75% { transform: rotate(-4deg) translateX(5px); }
+            100% { transform: rotate(-4deg) translateX(0); }
+
+        }
+
+        .warning-content {
+
+            padding: 30px;
+
+        }
+
+        .warning-content h2 {
+
+            font-size: 27px;
+
+            margin-bottom: 10px;
+
+        }
+
+        .warning-content p {
+
+            color: #999;
+
+            margin-bottom: 25px;
+
+        }
+
+        .retry-button {
+
+            padding: 13px 40px;
+
+            background: white;
+
+            border: none;
+
+            color: black;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+        }
+
+        .retry-button:hover {
+
+            transform: scale(1.05);
+
+            background: #ddd;
+
+        }
+
+
+        /* =====================================================
+           MESSAGE SCREEN
+        ===================================================== */
+
+        #messageScreen {
+
+            display: none;
+
+            background: #000;
+
+            animation: pageReveal 1.5s ease;
+
+        }
+
+        @keyframes pageReveal {
+
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+
+        }
+
+
+        /* =====================================================
+           TOP NAV
+        ===================================================== */
+
+        .top-nav {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+            right: 0;
+
+            height: 80px;
+
+            z-index: 90;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 5%;
+
+            background:
+                linear-gradient(
+                    to bottom,
+                    rgba(0,0,0,0.95),
+                    transparent
+                );
+
+            transition: 0.4s;
+
+        }
+
+        .nav-right {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+        }
+
+        .music-button {
+
+            width: 42px;
+
+            height: 42px;
+
+            border-radius: 50%;
+
+            border: 1px solid rgba(255,255,255,0.3);
+
+            background: rgba(0,0,0,0.5);
+
+            color: white;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+        }
+
+        .music-button:hover {
+
+            background: #e50914;
+
+            border-color: #e50914;
+
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
+
+            min-height: 90vh;
+
+            position: relative;
+
+            display: flex;
+
+            align-items: flex-end;
+
+            padding: 100px 8% 90px;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    to top,
+                    #000 0%,
+                    rgba(0,0,0,0.85) 18%,
+                    rgba(0,0,0,0.35) 65%,
+                    rgba(0,0,0,0.65) 100%
+                ),
+                linear-gradient(
+                    to right,
+                    #000 0%,
+                    rgba(0,0,0,0.7) 35%,
+                    transparent 100%
+                ),
+                radial-gradient(
+                    ellipse at 75% 35%,
+                    #550a0a,
+                    #160000 40%,
+                    #000 75%
+                );
+
+        }
+
+
+        /* =====================================================
+           MOVING RED LIGHT
+        ===================================================== */
+
+        .hero::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 600px;
+
+            height: 600px;
+
+            right: -200px;
+
+            top: -150px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(229,9,20,0.22),
+                    transparent 70%
+                );
+
+            animation: redPulse 5s ease-in-out infinite;
+
+        }
+
+        @keyframes redPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scale(1.25);
+                opacity: 1;
+            }
+
+        }
+
+
+        /* =====================================================
+           HERO CONTENT
+        ===================================================== */
+
+        .hero-content {
+
+            position: relative;
+
+            z-index: 3;
+
+            max-width: 780px;
+
+            animation:
+                heroText 1.4s ease 0.4s both;
+
+        }
+
+        @keyframes heroText {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(50px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+
+            }
+
+        }
+
+        .netflix-tag {
+
+            color: #e50914;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            letter-spacing: 5px;
+
+            margin-bottom: 20px;
+
+        }
+
+        .hero-title {
+
+            font-size: clamp(50px, 8vw, 100px);
+
+            line-height: 0.9;
+
+            font-weight: 900;
+
+            margin-bottom: 25px;
+
+            text-shadow:
+                5px 5px 25px #000;
+
+        }
+
+        .hero-subtitle {
+
+            color: #ddd;
+
+            font-size: 19px;
+
+            line-height: 1.7;
+
+            max-width: 650px;
+
+        }
+
+
+        /* =====================================================
+           SCROLL INDICATOR
+        ===================================================== */
+
+        .scroll-indicator {
+
+            position: absolute;
+
+            bottom: 25px;
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            color: #777;
+
+            font-size: 12px;
+
+            letter-spacing: 3px;
+
+            animation: scrollBounce 2s infinite;
+
+        }
+
+        @keyframes scrollBounce {
+
+            0%,
+            100% {
+                transform: translate(-50%, 0);
+            }
+
+            50% {
+                transform: translate(-50%, 10px);
+            }
+
+        }
+
+
+        /* =====================================================
+           CONTENT SECTION
+        ===================================================== */
+
+        .message-section {
+
+            padding: 100px 8%;
+
+            background:
+                linear-gradient(
+                    to bottom,
+                    #000,
+                    #050505
+                );
+
+        }
+
+        .message-container {
+
+            max-width: 900px;
+
+            margin: auto;
+
+        }
+
+
+        /* =====================================================
+           SECTION HEADER
+        ===================================================== */
+
+        .message-heading {
+
+            font-size: 34px;
+
+            border-left: 4px solid #e50914;
+
+            padding-left: 17px;
+
+            margin-bottom: 50px;
+
+            opacity: 0;
+
+            transform: translateX(-30px);
+
+            transition: 1s;
+
+        }
+
+        .message-heading.visible {
+
+            opacity: 1;
+
+            transform: translateX(0);
+
+        }
+
+
+        /* =====================================================
+           MESSAGE
+        ===================================================== */
+
+        .message-text {
+
+            color: #d8d8d8;
+
+            font-size: 19px;
+
+            line-height: 2;
+
+        }
+
+        .message-text p {
+
+            margin-bottom: 30px;
+
+            opacity: 0;
+
+            transform: translateY(30px);
+
+            transition:
+                opacity 1s ease,
+                transform 1s ease;
+
+        }
+
+        .message-text p.visible {
+
+            opacity: 1;
+
+            transform: translateY(0);
+
+        }
+
+
+        /* =====================================================
+           QUOTE CARD
+        ===================================================== */
+
+        .quote-card {
+
+            margin: 80px 0;
+
+            padding: 55px 40px;
+
+            border-top: 1px solid #333;
+
+            border-bottom: 1px solid #333;
+
+            text-align: center;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+        .quote-card::before {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(229,9,20,0.1),
+                    transparent 65%
+                );
+
+            animation: quoteGlow 4s infinite;
+
+        }
+
+        @keyframes quoteGlow {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+        }
+
+        .quote {
+
+            position: relative;
+
+            font-size: clamp(25px, 4vw, 42px);
+
+            font-weight: 700;
+
+            line-height: 1.3;
+
+        }
+
+        .quote span {
+
+            color: #e50914;
+
+        }
+
+
+        /* =====================================================
+           🖼️ IMAGE SECTION
+        ===================================================== */
+
+        .image-title {
+
+            margin-bottom: 20px;
+
+            font-size: 23px;
+
+            color: #aaa;
+
+        }
+
+        .bottom-picture {
+
+            width: 100%;
+
+            height: 500px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            border-radius: 6px;
+
+            background: #111;
+
+            box-shadow:
+                0 30px 80px rgba(0,0,0,0.7);
+
+        }
+
+        .bottom-picture img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            object-position: center;
+
+            display: block;
+
+            transition:
+                transform 1.5s ease;
+
+        }
+
+        .bottom-picture:hover img {
+
+            transform: scale(1.06);
+
+        }
+
+        .image-overlay {
+
+            position: absolute;
+
+            inset: 0;
+
+            display: flex;
+
+            align-items: flex-end;
+
+            padding: 35px;
+
+            background:
+                linear-gradient(
+                    to top,
+                    rgba(0,0,0,0.9),
+                    transparent 60%
+                );
+
+        }
+
+        .image-overlay h2 {
+
+            font-size: clamp(30px, 5vw, 55px);
+
+            letter-spacing: 6px;
+
+            text-shadow:
+                4px 4px 15px #000;
+
+        }
+
+
+        /* =====================================================
+           FINAL MESSAGE
+        ===================================================== */
+
+        .final-section {
+
+            min-height: 70vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            padding: 100px 25px;
+
+            background:
+                radial-gradient(
+                    ellipse at center,
+                    #250000,
+                    #000 65%
+                );
+
+        }
+
+        .final-content {
+
+            max-width: 800px;
+
+        }
+
+        .final-small {
+
+            color: #e50914;
+
+            letter-spacing: 5px;
+
+            font-size: 13px;
+
+            margin-bottom: 25px;
+
+        }
+
+        .final-text {
+
+            font-size: clamp(30px, 5vw, 65px);
+
+            line-height: 1.15;
+
+            font-weight: 700;
+
+        }
+
+        .final-text span {
+
+            color: #e50914;
+
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+
+            padding: 60px 20px;
+
+            text-align: center;
+
+            color: #444;
+
+            font-size: 12px;
+
+            background: #000;
+
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 700px) {
+
+            .netflix-logo {
+
+                left: 22px;
+
+                top: 20px;
+
+                font-size: 24px;
+
+            }
+
+            .hero {
+
+                min-height: 80vh;
+
+                padding: 50px 25px 80px;
+
+            }
+
+            .hero-title {
+
+                font-size: 50px;
+
+            }
+
+            .hero-subtitle {
+
+                font-size: 16px;
+
+            }
+
+            .message-section {
+
+                padding: 70px 25px;
+
+            }
+
+            .message-text {
+
+                font-size: 16px;
+
+                line-height: 1.85;
+
+            }
+
+            .bottom-picture {
+
+                height: 320px;
+
+            }
+
+            .quote-card {
+
+                padding: 40px 20px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         🎬 LOADING SCREEN
+    ===================================================== -->
+
+    <div id="loadingScreen">
+
+        <div class="loading-logo">
+            NETFLIX
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         ✨ FLOATING PARTICLES
+    ===================================================== -->
+
+    <div class="particles">
+
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+
+    </div>
+
+
+    <!-- =====================================================
+         🎵 MUSIC
+
+         PUT YOUR MUSIC FILE BESIDE index.html.
+
+         Rename it:
+
+         music.mp3
+
+         Example:
+
+         📁 Project
+            ├── index.html
+            ├── music.mp3
+            └── anton.jpg
+
+    ===================================================== -->
+
+    <audio id="bgMusic" loop>
+
+        <source src="miguel.mp3" type="audio/mpeg">
+
+    </audio>
+
+
+    <!-- =====================================================
+         NETFLIX LOGO
+    ===================================================== -->
+
+    <div class="netflix-logo">
+        NETFLIX
+    </div>
+
+
+    <!-- =====================================================
+         👤 WHO'S WATCHING
+    ===================================================== -->
+
+    <section id="profileScreen">
+
+        <h1 class="profile-title">
+            Who's watching?
+        </h1>
+
+
+        <div class="profile-box">
+
+            <input
+                type="text"
+                id="nameInput"
+                class="profile-input"
+                placeholder="Enter your name"
+                autocomplete="off"
+            >
+
+
+            <button
+                class="watch-button"
+                onclick="checkName()"
+            >
+                Continue
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ❌ WRONG NAME
+    ===================================================== -->
+
+    <div id="warningModal">
+
+        <div class="warning-card">
+
+
+            <div class="warning-image">
+
+                <div class="warning-image-text">
+
+                    THIS ISN'T
+                    <br>
+                    FOR YOU
+
+                </div>
+
+            </div>
+
+
+            <div class="warning-content">
+
+                <h2>
+                    Nice try.
+                </h2>
+
+                <p>
+                    You entered the wrong name.
+                </p>
+
+                <button
+                    class="retry-button"
+                    onclick="retry()"
+                >
+                    Retry
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         ❤️ ANTON'S PAGE
+    ===================================================== -->
+
+    <main id="messageScreen">
+
+
+        <!-- =================================================
+             NAVIGATION
+        ================================================= -->
+
+        <nav class="top-nav">
+
+            <div class="netflix-logo">
+                NETFLIX
+            </div>
+
+            <div class="nav-right">
+
+                <button
+                    class="music-button"
+                    id="musicButton"
+                    onclick="toggleMusic()"
+                >
+                    ♪
+                </button>
+
+            </div>
+
+        </nav>
+
+
+        <!-- =================================================
+             🎬 HERO
+        ================================================= -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="netflix-tag">
+                    A NETFLIX ORIGINAL
+                </div>
+
+
+                <h1 class="hero-title">
+                    For Anton.
+                </h1>
+
+
+                <p class="hero-subtitle">
+                    There are some things I've been meaning to say.
+                </p>
+
+            </div>
+
+
+            <div class="scroll-indicator">
+                SCROLL ↓
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             💌 MESSAGE
+        ================================================= -->
+
+        <section class="message-section">
+
+            <div class="message-container">
+
+
+                <h2 class="message-heading reveal">
+                    I need you to know this.
+                </h2>
+
+
+                <div class="message-text">
+
+
+                    <p class="reveal">
+                        I know I’ve been a complete asshole to you. The mixed signals, the push-and-pull bullshit—there’s no excuse for how I treated you and your feelings.
+                    </p>
+
+
+                    <p class="reveal">
+                        When you first started distancing yourself, I honestly thought it was just one of our usual tampuhan moments. I had this stupid, narcissistic mindset that I could just wait it out and easily get you back whenever I wanted.
+                    </p>
+
+
+                    <p class="reveal">
+                        My ego was so blinding that I completely bypassed what you were actually feeling. But the longer it went on, the more different it started to feel. The shift was real, and it hit me hard.
+                    </p>
+
+
+                    <p class="reveal">
+                        Every time we walked into a room with the group, I kept expecting you to run up to me, tease me, or just sit next to me like you always did. But when you just walked right past me without even a second glance? I’d be lying if I said it didn’t sting.
+                    </p>
+
+
+                    <p class="reveal">
+                        It ate me alive. Especially seeing you around Sion. Seeing you smile at him, talk to him, and give him the exact warmth you used to give me—it drove me fucking crazy. The jealousy was a slap in the face I didn't see coming.
+                    </p>
+
+
+                    <p class="reveal">
+                        That’s when I finally stopped running from the one thing I was terrified to admit, Tangina pre. nahulog ako, hulog to the point na hindi ko na kakayaning umangat muli.
+                    </p>
+
+
+                    <p class="reveal">
+                        Growing up, the internalized homophobia ran so deep. I was always conditioned to believe that feeling this way was wrong, unsafe, and something to hide or run away from.
+                    </p>
+
+
+            
+
+
+                    
+
+
+                </div>
+
+
+                <!-- =================================================
+                     ❤️ BIG QUOTE
+                ================================================= -->
+
+                <div class="quote-card">
+
+                    <div class="quote">
+
+                        "But realizing it was you changed everything. You made me feel certain about something I spent my whole life being scared of.
+                        <span>Knowing it’s you, mas nakakagaan ng pakiramdam. You made it feel safe simply because it's you.
+.</span>"
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     🖼️ YOUR IMAGE
+
+                     PUT YOUR IMAGE BESIDE index.html.
+
+                     Example:
+
+                     📁 Project
+                        ├── index.html
+                        ├── music.mp3
+                        └── anton.jpg
+
+                     THEN KEEP THIS:
+
+                     src="anton.jpg"
+
+                     If your image is called:
+
+                     photo.png
+
+                     change it to:
+
+                     src="photo.png"
+
+                ================================================= -->
+
+                <div class="image-title">
+                    So again,
+                </div>
+
+
+                <div h2>
+                        
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+            
+
+                    <img
+                        src="james.jpg"
+                        alt="James"
+                    >
+
+
+                    <div class="image-overlay">
+
+                        
+
+        </section>
+
+
+        <!-- =================================================
+             ❤️ FINAL SECTION
+        ================================================= -->
+
+        <section class="final-section">
+
+            <div class="final-content">
+
+                <div class="final-small">
+                    Anton
+                </div>
+
+
+                <div class="final-text">
+
+                    I am sorry,
+                    <br>
+
+                    <span>
+                        Baby.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FOOTER
+        ================================================= -->
+
+        <footer>
+
+            Made wholeheartedly.
+
+        </footer>
+
+
+    </main>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+
+        /* =====================================================
+           ELEMENTS
+        ===================================================== */
+
+        const nameInput =
+            document.getElementById("nameInput");
+
+        const warningModal =
+            document.getElementById("warningModal");
+
+        const profileScreen =
+            document.getElementById("profileScreen");
+
+        const messageScreen =
+            document.getElementById("messageScreen");
+
+        const bgMusic =
+            document.getElementById("bgMusic");
+
+        const musicButton =
+            document.getElementById("musicButton");
+
+
+        let musicPlaying = false;
+
+
+        /* =====================================================
+           CHECK NAME
+        ===================================================== */
+
+        function checkName() {
+
+            const name =
+                nameInput.value
+                    .trim()
+                    .toLowerCase();
+
+
+            /* ================================================
+               ANTON
+            ================================================ */
+
+            if (name === "anton") {
+
+                profileScreen.style.display = "none";
+
+                warningModal.style.display = "none";
+
+                messageScreen.style.display = "block";
+
+
+                /* Start music */
+
+                bgMusic.volume = 0;
+
+                bgMusic.play()
+                    .then(() => {
+
+                        musicPlaying = true;
+
+                        fadeMusicIn();
+
+                    })
+                    .catch(() => {
+
+                        console.log(
+                            "Browser blocked autoplay."
+                        );
+
+                    });
+
+
+                window.scrollTo(0, 0);
+
+
+                setTimeout(() => {
+
+                    startRevealAnimations();
+
+                }, 500);
+
+            }
+
+
+            /* ================================================
+               WRONG NAME
+            ================================================ */
+
+            else {
+
+                if (name === "") {
+
+                    nameInput.focus();
+
+                    return;
+
+                }
+
+                warningModal.style.display = "flex";
+
+            }
+
+        }
+
+
+        /* =====================================================
+           MUSIC FADE IN
+        ===================================================== */
+
+        function fadeMusicIn() {
+
+            let volume = 0;
+
+            const fade =
+                setInterval(() => {
+
+                    volume += 0.02;
+
+                    if (volume >= 0.45) {
+
+                        volume = 0.45;
+
+                        clearInterval(fade);
+
+                    }
+
+                    bgMusic.volume = volume;
+
+                }, 100);
+
+        }
+
+
+        /* =====================================================
+           MUSIC BUTTON
+        ===================================================== */
+
+        function toggleMusic() {
+
+            if (bgMusic.paused) {
+
+                bgMusic.play();
+
+                musicPlaying = true;
+
+                musicButton.innerHTML = "♪";
+
+            }
+
+            else {
+
+                bgMusic.pause();
+
+                musicPlaying = false;
+
+                musicButton.innerHTML = "🔇";
+
+            }
+
+        }
+
+
+        /* =====================================================
+           RETRY
+        ===================================================== */
+
+        function retry() {
+
+            warningModal.style.display = "none";
+
+            nameInput.value = "";
+
+            nameInput.focus();
+
+        }
+
+
+        /* =====================================================
+           ENTER KEY
+        ===================================================== */
+
+        nameInput.addEventListener(
+            "keydown",
+            function(event) {
+
+                if (event.key === "Enter") {
+
+                    checkName();
+
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           CLOSE MODAL BY CLICKING OUTSIDE
+        ===================================================== */
+
+        warningModal.addEventListener(
+            "click",
+            function(event) {
+
+                if (event.target === warningModal) {
+
+                    warningModal.style.display = "none";
+
+                    nameInput.focus();
+
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           SCROLL REVEAL
+        ===================================================== */
+
+        function startRevealAnimations() {
+
+            const elements =
+                document.querySelectorAll(".reveal");
+
+
+            const observer =
+                new IntersectionObserver(
+                    (entries) => {
+
+                        entries.forEach(
+                            (entry) => {
+
+                                if (
+                                    entry.isIntersecting
+                                ) {
+
+                                    entry.target.classList.add(
+                                        "visible"
+                                    );
+
+                                }
+
+                            }
+                        );
+
+                    },
+                    {
+                        threshold: 0.15
+                    }
+                );
+
+
+            elements.forEach(
+                (element) => {
+
+                    observer.observe(element);
+
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           PREVENT EMPTY SUBMISSION
+        ===================================================== */
+
+        nameInput.addEventListener(
+            "input",
+            function() {
+
+                this.value =
+                    this.value.replace(
+                        /^\s+/,
+                        ""
+                    );
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
